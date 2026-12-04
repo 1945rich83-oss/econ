@@ -148,6 +148,19 @@ ul,ol{margin:0;padding-left:20px;font-size:15px;line-height:1.75}
   </section>
 
   <section class="card">
+    <div class="chip"><span>5</span>기사, 다시 읽어 볼까요?</div>
+    <h2>처음 읽을 때와<br><span class="hl">다르게 보이나요?</span></h2>
+    <p class="muted">이번엔 이 세 가지를 찾으며 읽어 보세요.</p>
+    <div class="ev"><span>2.7%</span><b>작년 11월과 비교한 숫자(전년동월비)</b></div>
+    <div class="ev"><span>2.9%</span><b>근원물가: 오히려 더 올랐다</b></div>
+    <div class="ev"><span>−0.3%</span><b>제목엔 없는, 지난달과의 비교</b></div>
+    <a class="btn dark" href="https://www.fnnews.com/news/202612020823141175" target="_blank" rel="noopener">기사 다시 읽기</a>
+    <p style="font-weight:800">처음보다 이해가 잘 되나요?</p>
+    <div class="vote" id="reread"><button>훨씬 잘 돼요</button><button>조금 나아요</button><button>아직 어려워요</button></div>
+    <p class="fb ok" id="rereadfb">고마워요! 이 답이 내일 카드를 더 쉽게 만드는 데 쓰여요.</p>
+  </section>
+
+  <section class="card">
     <h2 style="font-size:26px">오늘 끝! <span class="n" style="color:#2F5BEA">1</span><span class="sub" style="font-size:15px"> / 30일</span></h2>
     <div style="height:10px;border-radius:99px;background:#E3E8F0"><div style="width:6%;height:10px;border-radius:99px;background:#2F5BEA"></div></div>
     <div class="note"><span style="font-size:13px;font-weight:800;color:#2F5BEA">준영의 한 줄</span><p>틀려도 좋다. 현재 경제사이클은 어디일까?</p></div>
@@ -202,6 +215,10 @@ ul,ol{margin:0;padding-left:20px;font-size:15px;line-height:1.75}
   function vote(k){vb.forEach(function(b,j){b.className=j===k?'on':'';});vfb.style.display='block';}
   vb.forEach(function(b,k){b.onclick=function(){save.vote=k;persist();vote(k);};});
   if(save.vote!==undefined)vote(save.vote);
+  var rb=[].slice.call(document.querySelectorAll('#reread button')),rfb=document.getElementById('rereadfb');
+  function rr(k){rb.forEach(function(b,j){b.className=j===k?'on':'';});rfb.style.display='block';}
+  rb.forEach(function(b,k){b.onclick=function(){save.reread=k;persist();rr(k);};});
+  if(save.reread!==undefined)rr(save.reread);
   show(0);
 })();
 </script>
