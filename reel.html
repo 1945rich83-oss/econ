@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경제 휘둘리지 않고 배운다 · 1일차 (영상)</title>
+<meta name="theme-color" content="#EEF2F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="휘둘리지 않는 경제">
+<meta property="og:title" content="경제 휘둘리지 않고 배운다 · 1일차">
+<meta property="og:description" content="영상 1분 보고, 퀴즈 셋, 개념 하나">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#EEF2F7;color:#1B2230;font-family:'Gothic A1',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+.top b{font-size:14px;white-space:nowrap}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:6px;border-radius:99px;background:#D7DEEA}
+.bar i.on{background:#2F5BEA}
+.stage{flex:1;display:flex}
+.card{display:none;flex:1;flex-direction:column;gap:14px;background:#fff;border-radius:22px;padding:26px 22px;animation:in .25s ease}
+.card.show{display:flex}
+.card.blue{background:#2F5BEA;color:#fff;justify-content:center}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chip{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.chip span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#2F5BEA;color:#fff;font-size:14px}
+h1{margin:0;font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+h2{margin:0;font-size:22px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+p{margin:0;font-size:15px;line-height:1.65}
+.sub{color:#5B6577;font-size:13px}
+.muted{color:#3B4556}
+.hl{background:linear-gradient(transparent 58%,#FFE066 58%)}
+.n{font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:800 15px 'Gothic A1',sans-serif;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.dark{background:#1B2230;color:#fff}
+.btn.line{background:#fff;color:#2F5BEA;border:2px solid #2F5BEA}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid #F4F6FA;background:#F4F6FA;color:#1B2230;font:600 17px 'Gothic A1',sans-serif;cursor:pointer;padding:8px}
+.opt.ok{background:#2F5BEA;border-color:#2F5BEA;color:#fff;font-weight:800}
+.opt.bad{background:#fff;border-color:#8A93A3;color:#5B6577;text-decoration:line-through}
+.opt.dim{color:#8A93A3}
+.fb{display:none;padding:12px 14px;border-radius:12px;background:#F4F6FA;font-size:14px;line-height:1.6}
+.fb.ok{background:#EAF0FF}
+.row{display:flex;justify-content:space-between;align-items:center;background:#F4F6FA;border-radius:16px;padding:14px 16px}
+.row b{font-size:16px}
+.big{font-size:26px;font-weight:800}
+.quad{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.quad div{background:#F4F6FA;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:2px;min-height:60px}
+.quad div.now{background:#EAF0FF;outline:2px solid #2F5BEA}
+.quad em{font-style:normal;font-size:12px;color:#5B6577}
+.pin{position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:5px 10px;border-radius:99px;background:#2F5BEA;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.ev{display:flex;justify-content:space-between;gap:10px;background:#F4F6FA;border-radius:12px;padding:11px 14px;font-size:14px}
+.ev b{text-align:right}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vote button{min-height:48px;border-radius:12px;border:2px solid #F4F6FA;background:#F4F6FA;font:600 14px 'Gothic A1',sans-serif;color:#1B2230;cursor:pointer}
+.vote button.on{background:#2F5BEA;border-color:#2F5BEA;color:#fff;font-weight:800}
+ul,ol{margin:0;padding-left:20px;font-size:15px;line-height:1.75}
+.nav{display:flex;gap:10px;padding-top:14px}
+.nav button{min-height:52px;border-radius:14px;font:800 16px 'Gothic A1',sans-serif;cursor:pointer;border:0}
+.nav .prev{width:96px;background:#fff;color:#1B2230}
+.nav .next{flex:1;background:#2F5BEA;color:#fff}
+.nav button:disabled{opacity:.35}
+.foot{font-size:11.5px;line-height:1.6;color:#5B6577}
+video{width:100%;max-height:62vh;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#EEF2F7;display:block;margin:0 auto}
+.note{background:#EEF2F7;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b>1일차</b><div class="bar" id="bar"></div></div>
+  <div class="stage">
+
+  <section class="card blue">
+    <p style="opacity:.85;font-weight:600">경제 휘둘리지 않고 배운다</p>
+    <h1>물가가 올랐대요.<br>근데 내렸대요?</h1>
+    <p style="color:#E3EAFF">오늘은 10분. 보고 → 풀고 → 배우고.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>1</span>먼저 1분 영상으로 듣기</div>
+    <video id="reel" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LwEumUBBNaHP0fwr75hf5Iuphe/db0b9b8e-5306-4bdf-bb63-a2bf10931b01.mp4#t=0.1" controls playsinline preload="metadata"></video>
+    <p class="muted">소리를 켜고 봐 주세요. 다 보면 <span class="hl" style="font-weight:800">퀴즈 세 문제</span>가 기다려요.</p>
+  </section>
+
+  <section class="card" data-q="q1" data-ans="1">
+    <div class="chip"><span>2</span>퀴즈 1/3</div>
+    <h2>11월 물가는 1년 전보다<br>몇 % 올랐을까?</h2>
+    <div class="opts n"><button class="opt">2.4%</button><button class="opt">2.7%</button><button class="opt">2.9%</button><button class="opt">3.1%</button></div>
+    <p class="fb ok">정답! 영상에서 처음 나온 숫자예요.</p>
+    <p class="fb bad">아쉬워요. 정답은 2.7%. 3.1%는 석 달 전인 8월 숫자예요.</p>
+  </section>
+
+  <section class="card" data-q="q2" data-ans="1">
+    <div class="chip"><span>2</span>퀴즈 2/3</div>
+    <h2>그 2.7%는<br>언제와 비교한 걸까?</h2>
+    <div class="opts"><button class="opt">지난달(10월)</button><button class="opt">작년 11월</button></div>
+    <p class="fb ok">맞아요. 1년 전 같은 달과 비교했어요.</p>
+    <p class="fb bad">정답은 '작년 11월'. 다들 헷갈려요. 다음 카드에서 풀어 볼게요.</p>
+  </section>
+
+  <section class="card" data-q="q3" data-ans="1">
+    <div class="chip"><span>2</span>퀴즈 3/3</div>
+    <h2>그럼 지난달(10월)보다는?</h2>
+    <div class="opts"><button class="opt">올랐다</button><button class="opt">내렸다</button></div>
+    <p class="fb ok">정답! 지난달보다는 0.3% 내렸어요. 기사 제목엔 잘 안 나오는 숫자예요.</p>
+    <p class="fb bad">의외죠? 지난달보다는 0.3% 내렸어요. 1년 전보다는 오르고, 한 달 전보다는 내린 거예요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>3</span>오늘의 개념</div>
+    <h2 style="font-size:24px">올랐는데 내렸다?<br>범인은 <span class="hl">'비교 날짜'</span></h2>
+    <div class="row"><div><b>전년동월비</b><p class="sub">작년 11월 → 올해 11월</p></div><span class="big n" style="color:#2F5BEA">+2.7%</span></div>
+    <div class="row"><div><b>전월비</b><p class="sub">10월 → 11월</p></div><span class="big n">−0.3%</span></div>
+    <p>우리 아이 키로 치면? 작년 겨울보다는 쑥 컸는데, 지난달 잰 것보다는 살짝 작게 나올 수도 있죠. 뉴스의 '물가상승률'은 보통 <b>전년동월비</b>예요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>+</span>보너스: 원래 숫자 찾기</div>
+    <h2>숫자의 원본은<br>국가 통계에 있어요</h2>
+    <p class="muted">kosis.kr에서 '소비자물가지수'를 검색하면 맨 위에 <b class="n">2.7</b>과 <b class="n">-0.3</b>이 나란히 있어요.</p>
+    <a class="btn line" href="https://kosis.kr/search/search.do?query=%EC%86%8C%EB%B9%84%EC%9E%90%EB%AC%BC%EA%B0%80%EC%A7%80%EC%88%98" target="_blank" rel="noopener">KOSIS에서 확인하기</a>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>4</span>그래서 지금, 경기는 어디쯤?</div>
+    <p class="muted">경기는 시계처럼 네 칸을 돌아요. ① → ② → ③ → ④</p>
+    <div class="quad">
+      <div><b>② 둔화</b><em>높은 곳에서 식는 중</em></div>
+      <div class="now"><b>① 상승</b><em style="color:#2F5BEA">높아지는 중</em></div>
+      <div><b>③ 하강</b><em>내려가는 중</em></div>
+      <div><b>④ 회복</b><em>바닥에서 올라오는 중</em></div>
+      <span class="pin">지금 여기쯤?</span>
+    </div>
+    <div class="ev"><span>물가</span><b class="n">2.7% · 목표 2% 위, 석 달째 ↓</b></div>
+    <div class="ev"><span>기준금리</span><b class="n">3.25% · 11월 또 올림</b></div>
+    <div class="ev"><span>경기지표(10월)</span><b>현재·미래 지수 모두 ↓</b></div>
+    <p class="muted"><span class="hl" style="font-weight:800">'상승의 끝자락'</span>일까요, <span class="hl" style="font-weight:800">'둔화의 입구'</span>일까요? 한 달치로는 단정할 수 없어요.</p>
+    <p style="font-weight:800">코스피와 연결하면</p>
+    <ul class="muted"><li>금리가 오르면 → 주식엔 부담</li><li>반도체 실적 기대 → 버팀목</li><li>이번 달 쟁점: 미국 금리 결정, 반도체 실적</li></ul>
+    <p style="font-weight:800">나는 지금을 어디라고 볼까?</p>
+    <div class="vote" id="vote"><button>상승 끝자락</button><button>둔화 입구</button><button>잘 모르겠다</button></div>
+    <p class="fb ok" id="votefb">정답은 없어요. 고른 이유를 카톡방에 한 줄 남겨 주세요. 30일째에 같은 질문을 다시 드릴게요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>5</span>이제 진짜 기사 읽기</div>
+    <h2>11월 물가 2.7%↑…신선식품 5년여 만에 최대 하락</h2>
+    <p class="sub">파이낸셜뉴스(뉴시스) · 12월 2일</p>
+    <p class="muted">오늘 배운 걸 들고 원문을 읽어 봐요. <span class="hl" style="font-weight:800">이 세 가지</span>를 찾아보세요.</p>
+    <div class="ev"><span>2.7%</span><b>작년 11월과 비교한 숫자(전년동월비)</b></div>
+    <div class="ev"><span>2.9%</span><b>근원물가: 오히려 더 올랐다</b></div>
+    <div class="ev"><span>−0.3%</span><b>제목엔 없는, 지난달과의 비교</b></div>
+    <a class="btn dark" href="https://www.fnnews.com/news/202612020823141175" target="_blank" rel="noopener">기사 읽으러 가기</a>
+    <p style="font-weight:800">기사가 읽히나요?</p>
+    <div class="vote" id="reread"><button>술술 읽혀요</button><button>절반쯤 돼요</button><button>아직 어려워요</button></div>
+    <p class="fb ok" id="rereadfb">고마워요! 이 답이 내일 카드를 더 쉽게 만드는 데 쓰여요.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:26px">오늘 끝! <span class="n" style="color:#2F5BEA">1</span><span class="sub" style="font-size:15px"> / 30일</span></h2>
+    <div style="height:10px;border-radius:99px;background:#E3E8F0"><div style="width:6%;height:10px;border-radius:99px;background:#2F5BEA"></div></div>
+    <div class="note"><span style="font-size:13px;font-weight:800;color:#2F5BEA">준영의 한 줄</span><p>틀려도 좋다. 현재 경제사이클은 어디일까?</p></div>
+    <p class="muted" id="score"></p>
+    <a class="btn dark" href="https://docs.google.com/forms/d/e/1FAIpQLSedSecWc_Mo04KoDZtSiTZ15XrgAwuD1bICdFaT1MCrcMqfAw/viewform" target="_blank" rel="noopener">의견 보내기 (2분)</a>
+    <p class="foot" style="margin-top:auto">출처: KOSIS, 국가데이터처 「소비자물가조사」 2026년 11월(2026.12.2 발표), 「산업활동동향」 2026년 10월(2026.11.30 발표), 한국은행 기준금리(2026.11.26). '지금 여기쯤?'은 공부를 위한 추정입니다. 공부용이며 특정 종목이나 투자 시점을 추천하지 않습니다.</p>
+  </section>
+
+  </div>
+  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">시작하기</button></div>
+</div>
+<script>
+(function(){
+  var KEY='econ-day1-reel';
+  var save={};
+  try{save=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){save={};}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var bar=document.getElementById('bar');
+  cards.forEach(function(){bar.appendChild(document.createElement('i'));});
+  var dots=[].slice.call(bar.children);
+  var i=0;
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  function show(n){
+    i=Math.max(0,Math.min(cards.length-1,n));
+    cards.forEach(function(c,k){c.classList.toggle('show',k===i);});
+    dots.forEach(function(d,k){d.classList.toggle('on',k<=i);});
+    prev.disabled=i===0;
+    var v=document.getElementById('reel');if(v&&cards[i]!==v.parentNode)v.pause();
+    next.textContent=i===0?'시작하기':(i===cards.length-1?'처음으로':'다음');
+    if(i===cards.length-1){
+      var got=['q1','q2','q3'].filter(function(q){return save[q]&&save[q].ok;}).length;
+      document.getElementById('score').textContent='오늘 퀴즈 '+got+' / 3 정답. 내일 아침 2일차가 도착해요.';
+      save.done=true;persist();
+    }
+    window.scrollTo(0,0);
+  }
+  prev.onclick=function(){show(i-1);};
+  next.onclick=function(){show(i===cards.length-1?0:i+1);};
+  cards.forEach(function(c){
+    var q=c.getAttribute('data-q'); if(!q)return;
+    var ans=+c.getAttribute('data-ans');
+    var opts=[].slice.call(c.querySelectorAll('.opt'));
+    var fbOk=c.querySelector('.fb.ok'),fbBad=c.querySelector('.fb.bad');
+    function mark(p){
+      opts.forEach(function(b,k){b.className='opt'+(k===ans?' ok':(k===p?' bad':' dim'));});
+      fbOk.style.display=p===ans?'block':'none';
+      fbBad.style.display=p===ans?'none':'block';
+    }
+    opts.forEach(function(b,k){b.onclick=function(){save[q]={p:k,ok:k===ans};persist();mark(k);};});
+    if(save[q])mark(save[q].p);
+  });
+  var vb=[].slice.call(document.querySelectorAll('#vote button')),vfb=document.getElementById('votefb');
+  function vote(k){vb.forEach(function(b,j){b.className=j===k?'on':'';});vfb.style.display='block';}
+  vb.forEach(function(b,k){b.onclick=function(){save.vote=k;persist();vote(k);};});
+  if(save.vote!==undefined)vote(save.vote);
+  var rb=[].slice.call(document.querySelectorAll('#reread button')),rfb=document.getElementById('rereadfb');
+  function rr(k){rb.forEach(function(b,j){b.className=j===k?'on':'';});rfb.style.display='block';}
+  rb.forEach(function(b,k){b.onclick=function(){save.reread=k;persist();rr(k);};});
+  if(save.reread!==undefined)rr(save.reread);
+  show(0);
+})();
+</script>
+</body>
+</html>
