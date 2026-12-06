@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경제 휘둘리지 않고 배운다 · 1일차 물가</title>
+<meta name="theme-color" content="#EEF2F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="코스피 6일 연속 상승, 물가는 2.7%. 관계 있을까?">
+<meta property="og:description" content="경제 휘둘리지 않고 배운다 · 1일차 무료 체험">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#EEF2F7;color:#1B2230;font-family:'Gothic A1',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+.top b{font-size:14px;white-space:nowrap}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:6px;border-radius:99px;background:#D7DEEA}
+.bar i.on{background:#2F5BEA}
+.stage{flex:1;display:flex}
+.card{display:none;flex:1;flex-direction:column;gap:14px;background:#fff;border-radius:22px;padding:24px 20px;animation:in .25s ease}
+.card.show{display:flex}
+.card.blue{background:#1B2230;color:#fff;justify-content:center}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chip{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:#5B6577}
+.chip span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#2F5BEA;color:#fff;font-size:13px}
+h1{margin:0;font-size:36px;font-weight:900;line-height:1.22;letter-spacing:-.03em}
+h2{margin:0;font-size:26px;font-weight:900;line-height:1.3;letter-spacing:-.03em}
+p{margin:0;font-size:16px;line-height:1.65}
+.sub{color:#5B6577;font-size:13px}
+.muted{color:#3B4556}
+.hl{background:linear-gradient(transparent 56%,#FFE066 56%)}
+.y{color:#FFD23F}
+.n{font-variant-numeric:tabular-nums}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:800 15px 'Gothic A1',sans-serif;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.dark{background:#1B2230;color:#fff}
+.btn.blue{background:#2F5BEA;color:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:58px;border-radius:14px;border:2px solid #F4F6FA;background:#F4F6FA;color:#1B2230;font:700 17px 'Gothic A1',sans-serif;cursor:pointer;padding:8px}
+.opt.ok{background:#2F5BEA;border-color:#2F5BEA;color:#fff;font-weight:800}
+.opt.bad{background:#fff;border-color:#8A93A3;color:#5B6577;text-decoration:line-through}
+.opt.dim{color:#8A93A3}
+.fb{display:none;padding:12px 14px;border-radius:12px;background:#F4F6FA;font-size:14px;line-height:1.6}
+.fb.ok{background:#EAF0FF}
+.big{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair div{background:#F4F6FA;border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.pair em{font-style:normal;font-size:13px;color:#5B6577;font-weight:700}
+.ev{display:flex;justify-content:space-between;gap:10px;background:#F4F6FA;border-radius:12px;padding:12px 14px;font-size:14px}
+.ev b{text-align:right}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vote.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vote button{min-height:50px;border-radius:12px;border:2px solid #F4F6FA;background:#F4F6FA;font:700 14px 'Gothic A1',sans-serif;color:#1B2230;cursor:pointer}
+.vote button.on{background:#2F5BEA;border-color:#2F5BEA;color:#fff;font-weight:800}
+.frame{border-radius:16px;background:#F7F9FC;border:1px solid #E3E8F0;padding:12px 8px 6px}
+.cv{position:relative;width:100%}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps button{min-height:46px;border-radius:12px;border:2px solid #E3E8F0;background:#fff;font:800 14px 'Gothic A1',sans-serif;color:#5B6577;cursor:pointer}
+.steps button.on{border-color:#1B2230;background:#1B2230;color:#fff}
+.say{font-size:18px;font-weight:800;line-height:1.5;min-height:54px}
+.cal{display:flex;flex-direction:column;gap:8px}
+.cal div{display:flex;gap:12px;align-items:center;background:#F4F6FA;border-radius:12px;padding:12px 14px}
+.cal b{min-width:64px;font-size:14px;color:#2F5BEA}
+.cal span{font-size:14px;font-weight:700}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.quad div{background:#F4F6FA;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.quad div.now{background:#EAF0FF;outline:2px solid #2F5BEA}
+.quad em{font-style:normal;font-size:12px;color:#5B6577}
+video{width:100%;max-height:60vh;aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#EEF2F7;display:block;margin:0 auto}
+.nav{display:flex;gap:10px;padding-top:12px}
+.nav button{min-height:54px;border-radius:14px;font:800 16px 'Gothic A1',sans-serif;cursor:pointer;border:0}
+.nav .prev{width:92px;background:#fff;color:#1B2230}
+.nav .next{flex:1;background:#2F5BEA;color:#fff}
+.nav button:disabled{opacity:.35}
+.foot{font-size:11.5px;line-height:1.6;color:#5B6577}
+.note{background:#EEF2F7;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.price{border:2px solid #1B2230;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b>1일차 · 물가</b><div class="bar" id="bar"></div></div>
+  <div class="stage">
+
+  <section class="card blue">
+    <p style="opacity:.75;font-weight:700;font-size:14px">경제 휘둘리지 않고 배운다</p>
+    <h1>코스피 6일 연속 상승.<br>같은 주 물가는 2.7%.<br><span class="y">관계 있을까?</span></h1>
+    <p style="color:#C9D2E3">오늘 10분이면, 코스피 기사를 볼 때<br>‘물가 이야기인지’ 가려내는 눈이 생겨요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>1</span>40초 영상으로 듣기</div>
+    <video id="reel" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LwEumUBBNaHP0fwr75hf5Iuphe/65359538-9381-4497-be52-fe05550793e9.mp4#t=0.1" controls playsinline preload="metadata"></video>
+    <p class="muted">소리를 켜고 봐 주세요. 다음은 <span class="hl" style="font-weight:800">퀴즈 세 문제</span>.</p>
+  </section>
+
+  <section class="card" data-q="q1" data-ans="1">
+    <div class="chip"><span>2</span>퀴즈 1/3</div>
+    <h2>11월 물가는<br>전년 동월 대비 몇 %?</h2>
+    <div class="opts n"><button class="opt">2.4%</button><button class="opt">2.7%</button><button class="opt">2.9%</button><button class="opt">3.1%</button></div>
+    <p class="fb ok">정답! 기사 제목의 그 숫자예요.</p>
+    <p class="fb bad">정답은 2.7%. 2.9%는 근원물가, 3.1%는 8월 상승률이에요.</p>
+  </section>
+
+  <section class="card" data-q="q2" data-ans="1">
+    <div class="chip"><span>2</span>퀴즈 2/3</div>
+    <h2>‘전월 대비’ 0.3%는<br>올랐다? 내렸다?</h2>
+    <div class="opts"><button class="opt">올랐다</button><button class="opt">내렸다</button></div>
+    <p class="fb ok">맞아요. 10월보다 0.3% 하락. 제목엔 잘 안 나와요.</p>
+    <p class="fb bad">내렸어요. 1년 전보다는 오르고, 한 달 전보다는 내린 거예요.</p>
+  </section>
+
+  <section class="card" data-q="q3" data-ans="0">
+    <div class="chip"><span>2</span>퀴즈 3/3</div>
+    <h2>8월 3.1% → 11월 2.7%.<br>기사는 뭐라고 불렀을까?</h2>
+    <div class="opts"><button class="opt">상승률 둔화</button><button class="opt">물가 하락</button></div>
+    <p class="fb ok">정답! 물가는 여전히 오르지만, 오르는 속도가 줄어든 거예요.</p>
+    <p class="fb bad">아쉬워요. 물가는 여전히 올라요. 오르는 ‘속도’가 줄어든 ‘상승률 둔화’예요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>3</span>그날 코스피는?</div>
+    <h2>물가 발표일(12월 2일)<br>코스피 <span class="n" style="color:#E13D4B">+1.22%</span></h2>
+    <div class="pair n"><div><em>코스피 종가</em><b class="big" style="font-size:30px">5,348.86</b></div><div><em>5거래일 연속</em><b class="big" style="font-size:30px">상승</b></div></div>
+    <p style="font-weight:800">올린 주인공은 물가였을까?</p>
+    <div class="vote two" id="who"><button>물가 둔화 덕분</button><button>다른 이유</button></div>
+    <p class="fb ok" id="whofb">증권가는 <b>AI 반도체</b>를 꼽았어요. 엔비디아 발표와 미국 반도체주 급등이 이유였죠. 물가는 이날의 주인공이 아니었어요. <b>뉴스마다 ‘누가 지수를 움직였나’를 가려내는 것</b>, 그게 오늘 기를 눈이에요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>4</span>그럼 물가는 언제 주인공이었나? · 10년 지도</div>
+    <div class="steps" id="steps"><button class="on">① 물가</button><button>② + 금리</button><button>③ + 코스피</button></div>
+    <div class="frame">
+      <div class="cv" style="height:170px"><canvas id="top" role="img" aria-label="한국 소비자물가 상승률과 기준금리, 2016~2026"></canvas></div>
+      <div class="cv" id="kwrap" style="height:150px;opacity:.12;transition:opacity .4s"><canvas id="bot" role="img" aria-label="코스피 월말 종가, 2016~2026"></canvas></div>
+    </div>
+    <p class="say" id="say">2021년부터 물가가 치솟아 2022년 7월 <span class="hl">6.3%</span>까지 올랐어요.</p>
+    <p class="sub">출처: 한국은행 ECOS · 소비자물가(전년 동월 대비), 기준금리, 코스피 월말 종가 · 2016.1~2026.11</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>5</span>오늘의 결론</div>
+    <h2 style="font-size:30px">물가만으로는<br>부족하다.<br><span class="hl">금리까지 봐야 한다.</span></h2>
+    <div class="ev"><span>2021~22년</span><b>물가↑ → 금리 인상 → 코스피 하락</b></div>
+    <div class="ev"><span>2026년</span><b>물가 3.2% → 7월 인상 재개 → 코스피 하락</b></div>
+    <p class="muted">물가는 혼자 주가를 움직이지 않아요. <b>물가가 금리를 움직일 때</b> 시장이 바뀌었어요. 그래서 11월의 ‘상승률 둔화’가 중요해요. 금리 인상이 언제 멈출지의 단서니까요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>6</span>그래서 지금, 경기는 어디쯤?</div>
+    <div class="quad">
+      <div><b>② 둔화</b><em>높은 곳에서 식는 중</em></div>
+      <div class="now"><b>① 상승</b><em style="color:#2F5BEA">지금 여기쯤?</em></div>
+      <div><b>③ 하강</b><em>내려가는 중</em></div>
+      <div><b>④ 회복</b><em>바닥에서 올라오는 중</em></div>
+    </div>
+    <div class="ev"><span>물가</span><b class="n">2.7% · 석 달째 둔화, 근원 2.9%↑</b></div>
+    <div class="ev"><span>기준금리</span><b class="n">3.25% · 11월 또 올림</b></div>
+    <p style="font-weight:800">나는 지금을 어디라고 볼까?</p>
+    <div class="vote" id="vote"><button>상승 끝자락</button><button>둔화 입구</button><button>모르겠다</button></div>
+    <p class="fb ok" id="votefb">정답은 없어요. 다음 발표들이 답을 줘요. 아래 일정에서 같이 확인해요.</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>7</span>다음 물가 발표까지, 이것만 보세요</div>
+    <div class="cal">
+      <div><b>12/10 새벽</b><span>미국 FOMC · 미국도 금리를 올릴까?</span></div>
+      <div><b>1월 초</b><span>12월 물가 · 둔화가 이어질까?</span></div>
+      <div><b>1/14</b><span>한국은행 금통위 · 인상을 멈출까?</span></div>
+    </div>
+    <p class="muted">세 번 다 같은 질문이에요. <b>물가 → 금리 → 코스피</b>는 어떻게 반응했나?</p>
+  </section>
+
+  <section class="card">
+    <div class="chip"><span>8</span>이제 진짜 기사 읽기</div>
+    <h2 style="font-size:22px">11월 물가 2.7%↑…신선식품 5년여 만에 최대 하락</h2>
+    <p class="sub">파이낸셜뉴스(뉴시스) · 12월 2일</p>
+    <p class="muted">오늘 배운 말을 찾아보세요: <span class="hl" style="font-weight:800">전년 동월 대비 · 전월 대비 · 근원물가</span></p>
+    <a class="btn dark" href="https://www.fnnews.com/news/202612020823141175" target="_blank" rel="noopener">기사 읽으러 가기</a>
+    <p style="font-weight:800">기사가 읽히나요?</p>
+    <div class="vote" id="reread"><button>술술 읽혀요</button><button>절반쯤</button><button>아직 어려워요</button></div>
+    <p class="fb ok" id="rereadfb">고마워요! 이 답으로 내일 카드를 더 쉽게 만들어요.</p>
+  </section>
+
+  <section class="card">
+    <h2>1일차 끝! <span class="n" style="color:#2F5BEA">1</span><span class="sub" style="font-size:15px"> / 14일</span></h2>
+    <p class="muted" id="score"></p>
+    <div class="note"><span style="font-size:13px;font-weight:800;color:#2F5BEA">준영의 한 줄</span><p>틀려도 좋다. 현재 경제사이클은 어디일까?</p></div>
+    <div class="price">
+      <span style="font-size:13px;font-weight:800;color:#5B6577">다음 이야기</span>
+      <p><b>2일차 기준금리 (무료)</b> · 금리는 왜 미국을 따라갈까?</p>
+      <p><b>3~14일차</b> · 미국 금리, 환율, 외국인, 수출, 반도체… 매일 지도에 선 하나씩</p>
+      <p class="sub">정식 오픈 땐 3일차부터 월 구독(소액)으로 운영할 예정이에요. 지금은 시범 운영이라 무료예요.</p>
+    </div>
+    <a class="btn blue" href="https://docs.google.com/forms/d/e/1FAIpQLSedSecWc_Mo04KoDZtSiTZ15XrgAwuD1bICdFaT1MCrcMqfAw/viewform" target="_blank" rel="noopener">의견 보내기 (2분)</a>
+    <p class="foot" style="margin-top:auto">출처: 국가데이터처 「소비자물가동향」 2026년 11월(12.2 발표), 한국은행 ECOS, 코스피 12.2 종가. ‘지금 여기쯤?’은 공부를 위한 추정입니다. 공부용이며 특정 종목이나 투자 시점을 추천하지 않습니다.</p>
+  </section>
+
+  </div>
+  <div class="nav"><button class="prev" id="prev">이전</button><button class="next" id="next">시작하기</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const LAB=["16.01", "16.02", "16.03", "16.04", "16.05", "16.06", "16.07", "16.08", "16.09", "16.10", "16.11", "16.12", "17.01", "17.02", "17.03", "17.04", "17.05", "17.06", "17.07", "17.08", "17.09", "17.10", "17.11", "17.12", "18.01", "18.02", "18.03", "18.04", "18.05", "18.06", "18.07", "18.08", "18.09", "18.10", "18.11", "18.12", "19.01", "19.02", "19.03", "19.04", "19.05", "19.06", "19.07", "19.08", "19.09", "19.10", "19.11", "19.12", "20.01", "20.02", "20.03", "20.04", "20.05", "20.06", "20.07", "20.08", "20.09", "20.10", "20.11", "20.12", "21.01", "21.02", "21.03", "21.04", "21.05", "21.06", "21.07", "21.08", "21.09", "21.10", "21.11", "21.12", "22.01", "22.02", "22.03", "22.04", "22.05", "22.06", "22.07", "22.08", "22.09", "22.10", "22.11", "22.12", "23.01", "23.02", "23.03", "23.04", "23.05", "23.06", "23.07", "23.08", "23.09", "23.10", "23.11", "23.12", "24.01", "24.02", "24.03", "24.04", "24.05", "24.06", "24.07", "24.08", "24.09", "24.10", "24.11", "24.12", "25.01", "25.02", "25.03", "25.04", "25.05", "25.06", "25.07", "25.08", "25.09", "25.10", "25.11", "25.12", "26.01", "26.02", "26.03", "26.04", "26.05", "26.06", "26.07", "26.08", "26.09", "26.10", "26.11"];
+const CPI=[0.6, 1.1, 0.8, 1.0, 0.8, 0.7, 0.4, 0.5, 1.3, 1.5, 1.5, 1.3, 2.2, 2.1, 2.3, 2.0, 2.0, 1.8, 2.2, 2.5, 2.0, 1.8, 1.2, 1.4, 0.8, 1.3, 1.2, 1.5, 1.5, 1.5, 1.1, 1.4, 2.1, 2.0, 2.0, 1.3, 0.8, 0.5, 0.4, 0.6, 0.7, 0.7, 0.6, 0.0, -0.4, 0.0, 0.2, 0.7, 1.2, 0.9, 0.8, 0.0, -0.2, 0.2, 0.4, 0.8, 0.9, 0.1, 0.6, 0.6, 0.9, 1.4, 1.9, 2.5, 2.6, 2.3, 2.6, 2.6, 2.4, 3.2, 3.8, 3.7, 3.8, 3.8, 4.2, 4.8, 5.3, 6.0, 6.3, 5.7, 5.5, 5.6, 5.0, 5.0, 5.0, 4.7, 4.2, 3.7, 3.4, 2.7, 2.4, 3.4, 3.7, 3.8, 3.3, 3.2, 2.8, 3.1, 3.1, 2.9, 2.7, 2.4, 2.6, 2.0, 1.6, 1.3, 1.5, 1.9, 2.2, 2.0, 2.1, 2.1, 1.9, 2.2, 2.1, 1.7, 2.1, 2.4, 2.4, 2.3, 2.0, 2.0, 2.2, 2.6, 3.1, 3.2, 2.8, 3.1, 2.9, 2.8, 2.7];
+const RATE=[1.5, 1.5, 1.5, 1.5, 1.5, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75, 1.5, 1.5, 1.5, 1.25, 1.25, 1.25, 1.25, 1.25, 0.75, 0.75, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 1.0, 1.0, 1.25, 1.25, 1.25, 1.5, 1.75, 1.75, 2.25, 2.5, 2.5, 3.0, 3.25, 3.25, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.25, 3.0, 3.0, 3.0, 2.75, 2.75, 2.75, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.75, 3.0, 3.0, 3.0, 3.25];
+const KOSPI=[1912, 1917, 1996, 1994, 1983, 1970, 2016, 2035, 2044, 2008, 1983, 2026, 2068, 2092, 2160, 2205, 2347, 2392, 2403, 2363, 2394, 2523, 2476, 2467, 2566, 2427, 2446, 2515, 2423, 2326, 2295, 2323, 2343, 2030, 2097, 2041, 2205, 2195, 2141, 2204, 2042, 2131, 2025, 1968, 2063, 2083, 2088, 2198, 2119, 1987, 1755, 1948, 2030, 2108, 2249, 2326, 2328, 2267, 2591, 2873, 2976, 3013, 3061, 3148, 3204, 3297, 3202, 3199, 3069, 2971, 2839, 2978, 2663, 2699, 2758, 2695, 2686, 2333, 2452, 2472, 2155, 2294, 2473, 2236, 2425, 2413, 2477, 2502, 2577, 2564, 2633, 2556, 2465, 2278, 2535, 2655, 2497, 2642, 2747, 2692, 2637, 2798, 2771, 2674, 2593, 2556, 2456, 2399, 2517, 2533, 2481, 2557, 2698, 3072, 3245, 3186, 3425, 4108, 3927, 4214, 5224, 6244, 5052, 6599, 8476, 8476, 6595, 6820, 6838, 5731, 5221];
+
+(function(){
+  var KEY='econ-day1-v3', save={};
+  try{save=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){save={};}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+  var cards=[].slice.call(document.querySelectorAll('.card')), bar=document.getElementById('bar');
+  cards.forEach(function(){bar.appendChild(document.createElement('i'));});
+  var dots=[].slice.call(bar.children), i=0, prev=document.getElementById('prev'), next=document.getElementById('next');
+  var chartReady=false;
+  function show(n){
+    i=Math.max(0,Math.min(cards.length-1,n));
+    cards.forEach(function(c,k){c.classList.toggle('show',k===i);});
+    dots.forEach(function(d,k){d.classList.toggle('on',k<=i);});
+    prev.disabled=i===0;
+    next.textContent=i===0?'시작하기':(i===cards.length-1?'처음으로':'다음');
+    var v=document.getElementById('reel'); if(v&&cards[i]!==v.parentNode)v.pause();
+    if(cards[i].querySelector('#top')&&!chartReady){chartReady=true;setTimeout(drawCharts,30);}
+    if(i===cards.length-1){
+      var got=['q1','q2','q3'].filter(function(q){return save[q]&&save[q].ok;}).length;
+      document.getElementById('score').textContent='퀴즈 '+got+' / 3 정답. 내일은 2일차 ‘기준금리’예요.';
+      save.done=true;persist();
+    }
+    window.scrollTo(0,0);
+  }
+  prev.onclick=function(){show(i-1);};
+  next.onclick=function(){show(i===cards.length-1?0:i+1);};
+  cards.forEach(function(c){
+    var q=c.getAttribute('data-q'); if(!q)return;
+    var ans=+c.getAttribute('data-ans'), opts=[].slice.call(c.querySelectorAll('.opt'));
+    var ok=c.querySelector('.fb.ok'), bad=c.querySelector('.fb.bad');
+    function mark(p){opts.forEach(function(b,k){b.className='opt'+(k===ans?' ok':(k===p?' bad':' dim'));});ok.style.display=p===ans?'block':'none';bad.style.display=p===ans?'none':'block';}
+    opts.forEach(function(b,k){b.onclick=function(){save[q]={p:k,ok:k===ans};persist();mark(k);};});
+    if(save[q])mark(save[q].p);
+  });
+  function group(id,fbId,keyName){
+    var bs=[].slice.call(document.querySelectorAll('#'+id+' button')), fb=document.getElementById(fbId);
+    function sel(k){bs.forEach(function(b,j){b.className=j===k?'on':'';});fb.style.display='block';}
+    bs.forEach(function(b,k){b.onclick=function(){save[keyName]=k;persist();sel(k);};});
+    if(save[keyName]!==undefined)sel(save[keyName]);
+  }
+  group('who','whofb','who'); group('vote','votefb','vote'); group('reread','rereadfb','reread');
+
+  var C_CPI='#F47230', C_RATE='#2F5BEA', C_K='#1B2230', GRID='#E7EBF2', TICK='#6B7280';
+  var marks=[['21.08','금리 인상 시작'],['22.07','물가 정점'],['26.06','물가 3.2%']];
+  var step=1, top, bot;
+  var vlines={id:'vl',afterDatasetsDraw:function(c){
+    var x=c.scales.x, ctx=c.ctx, t=c.chartArea.top, b=c.chartArea.bottom;
+    ctx.save();
+    marks.forEach(function(m,mi){
+      if(step===1&&mi!==1)return; if(step===2&&mi===2)return;
+      var idx=LAB.indexOf(m[0]); if(idx<0)return; var px=x.getPixelForValue(idx);
+      ctx.strokeStyle='#9AA3B2'; ctx.setLineDash([3,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(px,t); ctx.lineTo(px,b); ctx.stroke();
+      if(c.canvas.id==='top'){ctx.setLineDash([]); ctx.fillStyle='#1B2230'; ctx.font='700 11px "Gothic A1",sans-serif'; ctx.textAlign=px>c.chartArea.right-70?'right':'left'; ctx.fillText(m[1],px+(ctx.textAlign==='right'?-4:4),t+10);}
+    });
+    ctx.restore();
+  }};
+  var endLabels={id:'el',afterDatasetsDraw:function(c){
+    var ctx=c.ctx; ctx.save(); ctx.font='800 12px "Gothic A1",sans-serif';
+    c.data.datasets.forEach(function(ds,di){
+      var meta=c.getDatasetMeta(di); if(meta.hidden||!ds._label)return;
+      var last=null; for(var k=ds.data.length-1;k>=0;k--){if(ds.data[k]!=null){last=k;break;}}
+      var pt=meta.data[last]; if(!pt)return; ctx.fillStyle=ds.borderColor; ctx.textAlign='right';
+      ctx.fillText(ds._label,pt.x-4,pt.y+(ds._dy||-8));
+    });
+    if(c.canvas.id==='bot'&&step===3){
+      [['21.06','3,297 정점'],['22.09','2,155 저점'],['26.06','8,476 정점']].forEach(function(p){
+        var k=LAB.indexOf(p[0]), pt=c.getDatasetMeta(0).data[k]; if(!pt)return;
+        ctx.fillStyle='#E13D4B'; ctx.beginPath(); ctx.arc(pt.x,pt.y,3.5,0,7); ctx.fill();
+        ctx.textAlign=pt.x>c.chartArea.right-60?'right':'center'; ctx.fillText(p[1],pt.x,pt.y+(p[0]==='22.09'?16:-8));
+      });
+    }
+    ctx.restore();
+  }};
+  function xaxis(show){return {grid:{display:false},ticks:{display:show,color:TICK,autoSkip:false,maxRotation:0,font:{size:11},callback:function(v,k){var l=LAB[k];return l.slice(3)==='01'&&(+l.slice(0,2))%2===0?'20'+l.slice(0,2):'';}}};}
+  function drawCharts(){
+    if(!window.Chart)return;
+    Chart.defaults.font.family='"Gothic A1",sans-serif';
+    top=new Chart(document.getElementById('top'),{type:'line',data:{labels:LAB,datasets:[
+      {data:CPI,borderColor:C_CPI,borderWidth:2.5,pointRadius:0,tension:.25,_label:'물가 상승률',_dy:-10},
+      {data:RATE,borderColor:C_RATE,borderWidth:2.5,pointRadius:0,stepped:true,hidden:true,_label:'기준금리',_dy:16}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},layout:{padding:{right:6,top:4}},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:xaxis(false),y:{grid:{color:GRID},ticks:{color:TICK,font:{size:11},callback:function(v){return v+'%';},maxTicksLimit:5}}}},plugins:[vlines,endLabels]});
+    bot=new Chart(document.getElementById('bot'),{type:'line',data:{labels:LAB,datasets:[
+      {data:KOSPI,borderColor:C_K,borderWidth:2.5,pointRadius:0,tension:.2,_label:'코스피',_dy:-10}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},layout:{padding:{right:6,top:14}},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:xaxis(true),y:{grid:{color:GRID},ticks:{color:TICK,font:{size:11},maxTicksLimit:4,callback:function(v){return v.toLocaleString();}}}}},plugins:[vlines,endLabels]});
+  }
+  var says=['2021년부터 물가가 치솟아 2022년 7월 <span class="hl">6.3%</span>까지 올랐어요.',
+    '물가가 오르자 한국은행이 <span class="hl">2021년 8월</span>부터 금리를 올렸어요. 0.5% → 3.5%.',
+    '코스피는 금리 인상 무렵 <span class="hl">꺾였어요</span>. 2026년에도 물가 3.2% → 7월 인상 재개 → 하락. 같은 순서예요.'];
+  var sb=[].slice.call(document.querySelectorAll('#steps button'));
+  sb.forEach(function(b,k){b.onclick=function(){
+    step=k+1; sb.forEach(function(x,j){x.className=j===k?'on':'';});
+    document.getElementById('say').innerHTML=says[k];
+    document.getElementById('kwrap').style.opacity=step===3?1:.12;
+    if(top){top.data.datasets[1].hidden=step<2; top.update(); bot.update();}
+  };});
+  show(0);
+})();
+</script>
+</body>
+</html>
