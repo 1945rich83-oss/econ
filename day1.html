@@ -260,7 +260,7 @@ const KOSPI=[1912, 1917, 1996, 1994, 1983, 1970, 2016, 2035, 2044, 2008, 1983, 2
       if(step===1&&mi!==1)return; if(step===2&&mi===2)return;
       var idx=LAB.indexOf(m[0]); if(idx<0)return; var px=x.getPixelForValue(idx);
       ctx.strokeStyle='#9AA3B2'; ctx.setLineDash([3,3]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(px,t); ctx.lineTo(px,b); ctx.stroke();
-      if(c.canvas.id==='top'){ctx.setLineDash([]); ctx.fillStyle='#1B2230'; ctx.font='700 11px "Gothic A1",sans-serif'; ctx.textAlign=px>c.chartArea.right-70?'right':'left'; ctx.fillText(m[1],px+(ctx.textAlign==='right'?-4:4),t+10);}
+      if(c.canvas.id==='top'){ctx.setLineDash([]); ctx.fillStyle='#1B2230'; ctx.font='700 11px "Gothic A1",sans-serif'; ctx.textAlign=px>c.chartArea.right-70?'right':'left'; ctx.fillText(m[1],px+(ctx.textAlign==='right'?-4:4),t+10+(mi===1?14:0));}
     });
     ctx.restore();
   }};
@@ -268,9 +268,8 @@ const KOSPI=[1912, 1917, 1996, 1994, 1983, 1970, 2016, 2035, 2044, 2008, 1983, 2
     var ctx=c.ctx; ctx.save(); ctx.font='800 12px "Gothic A1",sans-serif';
     c.data.datasets.forEach(function(ds,di){
       var meta=c.getDatasetMeta(di); if(meta.hidden||!ds._label)return;
-      var last=null; for(var k=ds.data.length-1;k>=0;k--){if(ds.data[k]!=null){last=k;break;}}
-      var pt=meta.data[last]; if(!pt)return; ctx.fillStyle=ds.borderColor; ctx.textAlign='right';
-      ctx.fillText(ds._label,pt.x-4,pt.y+(ds._dy||-8));
+      var pt=meta.data[LAB.indexOf(ds._at)]; if(!pt)return; ctx.fillStyle=ds.borderColor; ctx.textAlign='left';
+      ctx.fillText(ds._label,pt.x+4,pt.y+(ds._dy||-8));
     });
     if(c.canvas.id==='bot'&&step===3){
       [['21.06','3,297 정점'],['22.09','2,155 저점'],['26.06','8,476 정점']].forEach(function(p){
@@ -286,14 +285,14 @@ const KOSPI=[1912, 1917, 1996, 1994, 1983, 1970, 2016, 2035, 2044, 2008, 1983, 2
     if(!window.Chart)return;
     Chart.defaults.font.family='"Gothic A1",sans-serif';
     top=new Chart(document.getElementById('top'),{type:'line',data:{labels:LAB,datasets:[
-      {data:CPI,borderColor:C_CPI,borderWidth:2.5,pointRadius:0,tension:.25,_label:'물가 상승률',_dy:-10},
-      {data:RATE,borderColor:C_RATE,borderWidth:2.5,pointRadius:0,stepped:true,hidden:true,_label:'기준금리',_dy:16}]},
+      {data:CPI,borderColor:C_CPI,borderWidth:2.5,pointRadius:0,tension:.25,_label:'물가 상승률',_at:'16.09',_dy:-22},
+      {data:RATE,borderColor:C_RATE,borderWidth:2.5,pointRadius:0,stepped:true,hidden:true,_label:'기준금리',_at:'23.01',_dy:16}]},
       options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},layout:{padding:{right:6,top:4}},plugins:{legend:{display:false},tooltip:{enabled:false}},
-      scales:{x:xaxis(false),y:{grid:{color:GRID},ticks:{color:TICK,font:{size:11},callback:function(v){return v+'%';},maxTicksLimit:5}}}},plugins:[vlines,endLabels]});
+      scales:{x:xaxis(false),y:{min:-1,max:7,afterFit:function(a){a.width=44;},grid:{color:GRID},ticks:{color:TICK,font:{size:11},stepSize:2,callback:function(v){return v+'%';}}}}},plugins:[vlines,endLabels]});
     bot=new Chart(document.getElementById('bot'),{type:'line',data:{labels:LAB,datasets:[
-      {data:KOSPI,borderColor:C_K,borderWidth:2.5,pointRadius:0,tension:.2,_label:'코스피',_dy:-10}]},
+      {data:KOSPI,borderColor:C_K,borderWidth:2.5,pointRadius:0,tension:.2,_label:'코스피',_at:'16.03',_dy:-12}]},
       options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},layout:{padding:{right:6,top:14}},plugins:{legend:{display:false},tooltip:{enabled:false}},
-      scales:{x:xaxis(true),y:{grid:{color:GRID},ticks:{color:TICK,font:{size:11},maxTicksLimit:4,callback:function(v){return v.toLocaleString();}}}}},plugins:[vlines,endLabels]});
+      scales:{x:xaxis(true),y:{afterFit:function(a){a.width=44;},grid:{color:GRID},ticks:{color:TICK,font:{size:11},maxTicksLimit:4,callback:function(v){return v.toLocaleString();}}}}},plugins:[vlines,endLabels]});
   }
   var says=['2021년부터 물가가 치솟아 2022년 7월 <span class="hl">6.3%</span>까지 올랐어요.',
     '물가가 오르자 한국은행이 <span class="hl">2021년 8월</span>부터 금리를 올렸어요. 0.5% → 3.5%.',
